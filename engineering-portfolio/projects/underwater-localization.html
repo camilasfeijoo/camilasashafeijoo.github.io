@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Underwater Robotic Localization | Camila Feijoo</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.case{max-width:1100px;margin:auto;padding:32px 24px 70px;color:inherit}
+.case h1{font-size:clamp(2rem,5vw,4rem);line-height:1.1}
+.case h2{font-size:2rem;margin:0 0 12px}
+.case h3{margin:0 0 8px;font-size:1.12rem}
+.case p{max-width:78ch;line-height:1.65}
+.case section{padding:30px 0;border-top:1px solid #a8b3b5}
+.case-hero,.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:center}
+.case .case-hero{margin:32px 0 40px}
+.case figure{margin:0;min-width:0}
+.case img{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:5px;background:white}
+.case figcaption{font-size:.88rem;margin-top:8px;line-height:1.5}
+.case .meta{font-size:.85rem;letter-spacing:.08em}
+.case .status{display:inline-block;border:1px solid #81969d;padding:6px 10px;font-size:.78rem;letter-spacing:.08em}
+.case .progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.case .note{font-size:.88rem;border-left:3px solid #344c57;padding-left:16px}
+@media(max-width:680px){.case-hero,.case-grid,.case .progress{grid-template-columns:1fr}}
+
+/* =========================
+   THESIS HERO
+   ========================= */
+
+.case .case-label {
+    color: #94603B;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    margin: 0 0 12px;
+}
+
+.case .thesis-subtitle {
+    color: #297582;
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.case .research-status {
+    display: inline-block;
+    color: #294D60;
+    border: 1px solid #B8C7CB;
+    border-radius: 5px;
+    padding: 6px 12px;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+}
+
+.case-hero .skill-tags {
+    margin-top: 24px;
+}
+
+
+/* =========================
+   RESEARCH MOTIVATION
+   ========================= */
+
+.thesis-motivation {
+    background: #F8F1D9;
+    border: 1px solid #E9DFC0;
+    border-radius: 14px;
+    padding: 28px;
+    margin: 24px 0;
+}
+
+.thesis-motivation h3 {
+    color: #294D60;
+    font-size: 1.6rem;
+    line-height: 1.4;
+    margin-bottom: 16px;
+    max-width: 800px;
+}
+
+.thesis-motivation p:last-child {
+    color: #59666A;
+    margin-bottom: 0;
+    max-width: none;
+}
+
+
+/* =========================
+   PROJECT METADATA
+   ========================= */
+
+.thesis-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 32px 0 40px;
+}
+
+.thesis-facts > div {
+    border-left: 2px solid #B8C7CB;
+    padding-left: 16px;
+}
+
+.thesis-facts p:last-child {
+    color: #294D60;
+    font-weight: 500;
+    margin: 0;
+}
+
+
+/* =========================
+   SYSTEM ARCHITECTURE
+   ========================= */
+
+.thesis-architecture {
+    background: #EFEEEA;
+    border: 1px solid #D5D6D0;
+    border-radius: 12px;
+    padding: 32px;
+    margin: 28px 0;
+    text-align: center;
+}
+
+.camera-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.camera-node,
+.estimation-node,
+.fusion-node,
+.output-node {
+    padding: 16px 12px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.camera-node {
+    background: #E8EDEB;
+    border: 1px solid #B8C7CB;
+    color: #294D60;
+}
+
+.estimation-node {
+    background: #F8F1D9;
+    border: 1px solid #E9DFC0;
+    color: #624E3D;
+    font-size: 0.9rem;
+}
+
+.architecture-arrow {
+    color: #64818C;
+    font-size: 1.6rem;
+    padding: 4px;
+}
+
+.fusion-connectors {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    font-size: 1.8rem;
+    color: #64818C;
+    margin: 8px 0;
+}
+
+.fusion-node {
+    background: #294D60;
+    color: white;
+    max-width: 380px;
+    margin: auto;
+}
+
+.output-node {
+    background: #E8EDEB;
+    border: 1px solid #B8C7CB;
+    color: #294D60;
+    max-width: 380px;
+    margin: auto;
+}
+
+
+/* =========================
+   STATE REPRESENTATION
+   ========================= */
+
+.state-card {
+    background: #E8EDEB;
+    border: 1px solid #D5DFDB;
+    border-radius: 10px;
+    padding: 24px;
+}
+
+.state-equation {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 2rem;
+    color: #294D60;
+    text-align: center;
+    margin: 12px 0;
+}
+
+.state-card p:last-child {
+    color: #59666A;
+    margin-bottom: 0;
+    text-align: center;
+}
+
+
+/* =========================
+   CURRENT PROGRESS
+   ========================= */
+
+.progress-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.progress-card {
+    border-radius: 14px;
+    padding: 26px;
+}
+
+.progress-card.implemented {
+    background: #E8EDEB;
+    border: 1px solid #D5DFDB;
+}
+
+.progress-card.ongoing {
+    background: #F8F1D9;
+    border: 1px solid #E9DFC0;
+}
+
+.progress-symbol {
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+}
+
+.implemented .progress-symbol,
+.implemented .progress-label {
+    color: #297582;
+}
+
+.ongoing .progress-symbol,
+.ongoing .progress-label {
+    color: #94603B;
+}
+
+.progress-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+}
+
+.progress-card h3 {
+    color: #294D60;
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+}
+
+.progress-card p:last-child {
+    color: #59666A;
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+
+/* =========================
+   SIMULATION PROTOTYPE
+   ========================= */
+
+.thesis-split {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin: 24px 0;
+}
+
+.thesis-points p {
+    color: #297582;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.thesis-subsection {
+    border-top: 1px solid #D5D6D0;
+    margin-top: 40px;
+    padding-top: 28px;
+}
+
+.thesis-subsection h3 {
+    color: #294D60;
+    font-size: 1.5rem;
+}
+
+
+/* =========================
+   EXPERIMENTAL INVESTIGATIONS
+   ========================= */
+
+.experiment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.experiment-card {
+    border: 1px solid #C5D2CF;
+    border-radius: 10px;
+    padding: 24px;
+}
+
+.experiment-number {
+    display: block;
+    color: #94603B;
+    font-size: 1.7rem;
+    margin-bottom: 10px;
+}
+
+.experiment-card h4 {
+    color: #294D60;
+    font-size: 1.1rem;
+    margin: 0 0 10px;
+}
+
+.experiment-card p {
+    color: #59666A;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+
+/* =========================
+   RESEARCH DIRECTION
+   ========================= */
+
+.research-direction {
+    background: #294D60;
+    border-radius: 14px;
+    padding: 32px;
+    color: white;
+    margin-top: 24px;
+}
+
+.research-direction .direction-label {
+    color: #C3DCDE;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+}
+
+.research-direction h3 {
+    color: white;
+    font-size: 2rem;
+    margin-bottom: 18px;
+}
+
+.research-direction p {
+    color: #E1EBEB;
+    max-width: none;
+}
+
+.research-process {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    border-top: 1px solid #64818C;
+    padding-top: 24px;
+    margin-top: 24px;
+}
+
+.research-process h4 {
+    color: white;
+    margin: 0 0 8px;
+}
+
+.research-process p {
+    font-size: 0.88rem;
+    margin: 0;
+}
+
+
+/* =========================
+   RESEARCH DISCLOSURE
+   ========================= */
+
+.research-disclosure {
+    border-left: 3px solid #64818C;
+    padding-left: 18px;
+    margin: 24px 0 32px;
+}
+
+.research-disclosure p {
+    color: #59666A;
+    font-size: 0.85rem;
+    font-style: italic;
+    margin: 0;
+}
+
+
+/* =========================
+   RESPONSIVE LAYOUT
+   ========================= */
+
+@media (max-width: 680px) {
+
+    .thesis-facts,
+    .thesis-split,
+    .progress-grid,
+    .experiment-grid,
+    .research-process {
+        grid-template-columns: 1fr;
+    }
+
+    .thesis-split {
+        gap: 24px;
+    }
+
+    .thesis-motivation,
+    .thesis-architecture,
+    .research-direction {
+        padding: 20px;
+    }
+
+    .camera-grid {
+        gap: 8px;
+    }
+
+    .camera-node,
+    .estimation-node {
+        font-size: 0.75rem;
+        padding: 10px 5px;
+    }
+
+    .progress-card,
+    .experiment-card {
+        padding: 20px;
+    }
+
+    .research-direction h3 {
+        font-size: 1.6rem;
+    }
+}
+
+
+</style>
+</head>
+<body>
+
+<main class="case">
+
+    <a href="../index.html#projects">← All projects</a>
+
+
+    <!-- =========================
+         PROJECT HERO
+         ========================= -->
+
+    <div class="case-hero">
+
+        <div>
+
+            <p class="case-label">
+                UNIVERSITY OF TORONTO · UNDERGRADUATE THESIS
+            </p>
+
+            <h1>Multi-Camera Underwater Localization</h1>
+
+            <p class="thesis-subtitle">
+                Perception, sensor fusion and measurement
+                reliability for soft robotics.
+            </p>
+
+            <span class="research-status">
+                ◉ ONGOING RESEARCH
+            </span>
+
+            <p>
+                Developing a vision-based localization system
+                for a <strong>soft robotic fish</strong>, combining
+                multi-camera geometry, computer vision and sensor
+                fusion to support reliable experimental state estimation.
+            </p>
+
+            <div class="skill-tags">
+                <span>Python</span>
+                <span>OpenCV</span>
+                <span>MuJoCo</span>
+                <span>AprilTag</span>
+                <span>Multi-view Geometry</span>
+                <span>Sensor Fusion</span>
+            </div>
+
+        </div>
+
+        <figure>
+
+            <!-- Replace with your existing image path -->
+
+            <img
+                src="../assets/images/underwater/cover.png"
+                alt="Simulated camera observation"
+            >
+
+            <figcaption>
+                <strong>Figure 1.</strong>
+                Simulated camera observation.
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+
+    <!-- =========================
+         RESEARCH MOTIVATION
+         ========================= -->
+
+    <div class="thesis-motivation">
+
+        <p class="case-label">RESEARCH MOTIVATION</p>
+
+        <h3>
+            How can we determine not only where a robot is,
+            but how much we can trust that measurement?
+        </h3>
+
+        <p>
+            Reliable external state measurements are important
+            for model validation, controller evaluation,
+            trajectory analysis and experimental repeatability
+            in underwater robotic systems.
+        </p>
+
+    </div>
+
+
+    <!-- Project metadata -->
+
+    <div class="thesis-facts">
+
+        <div>
+            <p class="case-label">APPLICATION</p>
+            <p>Soft underwater robotics</p>
+        </div>
+
+        <div>
+            <p class="case-label">RESEARCH FOCUS</p>
+            <p>Reliable perception</p>
+        </div>
+
+        <div>
+            <p class="case-label">SYSTEM OUTPUT</p>
+            <p>6-DoF pose estimation</p>
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         01 / SYSTEM ARCHITECTURE
+         ========================= -->
+
+    <section>
+
+        <p class="case-label">01 / BASELINE SYSTEM</p>
+
+        <h2>Multi-camera localization architecture</h2>
+
+        <p>
+            The baseline system integrates observations from
+            multiple cameras to estimate the position and
+            orientation of an underwater robotic target.
+        </p>
+
+
+        <!-- Multi-camera system diagram -->
+
+        <div class="thesis-architecture">
+
+            <div class="camera-grid">
+
+                <div class="camera-channel">
+
+                    <div class="camera-node">
+                        Camera 1
+                    </div>
+
+                    <div class="architecture-arrow">&darr;</div>
+
+                    <div class="estimation-node">
+                        Visual detection<br>
+                        Pose estimation
+                    </div>
+
+                </div>
+
+                <div class="camera-channel">
+
+                    <div class="camera-node">
+                        Camera 2
+                    </div>
+
+                    <div class="architecture-arrow">&darr;</div>
+
+                    <div class="estimation-node">
+                        Visual detection<br>
+                        Pose estimation
+                    </div>
+
+                </div>
+
+                <div class="camera-channel">
+
+                    <div class="camera-node">
+                        Camera 3
+                    </div>
+
+                    <div class="architecture-arrow">&darr;</div>
+
+                    <div class="estimation-node">
+                        Visual detection<br>
+                        Pose estimation
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="fusion-connectors">
+                <span>&searr;</span>
+                <span>&darr;</span>
+                <span>&swarr;</span>
+            </div>
+
+            <div class="fusion-node">
+                Multi-camera fusion
+            </div>
+
+            <div class="architecture-arrow">&darr;</div>
+
+            <div class="output-node">
+                6-DoF world-frame pose
+            </div>
+
+        </div>
+
+
+        <!-- State representation -->
+
+        <div class="case-grid">
+
+            <div class="state-card">
+
+                <p class="case-label">TRANSLATION</p>
+
+                <div class="state-equation">
+                    (x, y, z)
+                </div>
+
+                <p>Three-dimensional position.</p>
+
+            </div>
+
+            <div class="state-card">
+
+                <p class="case-label">ROTATION</p>
+
+                <div class="state-equation">
+                    (&phi;, &theta;, &psi;)
+                </div>
+
+                <p>Roll, pitch and yaw.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         02 / CURRENT PROGRESS
+         ========================= -->
+
+    <section>
+
+        <p class="case-label">02 / DEVELOPMENT PROGRESS</p>
+
+        <h2>Current progress</h2>
+
+        <div class="progress-grid">
+
+
+            <!-- Localization -->
+
+            <div class="progress-card implemented">
+
+                <div class="progress-symbol">&#10003;</div>
+
+                <p class="progress-label">
+                    IMPLEMENTED IN SIMULATION
+                </p>
+
+                <h3>Localization pipeline</h3>
+
+                <p>
+                    Developed a multi-camera pipeline integrating
+                    visual detection, geometric pose estimation
+                    and sensor fusion.
+                </p>
+
+            </div>
+
+
+            <!-- Error characterization -->
+
+            <div class="progress-card implemented">
+
+                <div class="progress-symbol">&#8599;</div>
+
+                <p class="progress-label">
+                    INITIAL EXPERIMENTS COMPLETED
+                </p>
+
+                <h3>Error characterization</h3>
+
+                <p>
+                    Investigated localization under target motion,
+                    varying workspace positions, camera placement
+                    and sensor loss.
+                </p>
+
+            </div>
+
+
+            <!-- Underwater imaging -->
+
+            <div class="progress-card ongoing">
+
+                <div class="progress-symbol">&#8767;</div>
+
+                <p class="progress-label">
+                    ONGOING RESEARCH
+                </p>
+
+                <h3>Underwater imaging</h3>
+
+                <p>
+                    Investigating underwater optical disturbances,
+                    camera calibration and representative
+                    simulation environments.
+                </p>
+
+            </div>
+
+
+            <!-- Reliability estimation -->
+
+            <div class="progress-card ongoing">
+
+                <div class="progress-symbol">&#10022;</div>
+
+                <p class="progress-label">
+                    PLANNED RESEARCH EXTENSION
+                </p>
+
+                <h3>Learned reliability estimation</h3>
+
+                <p>
+                    Exploring whether observable diagnostic
+                    information can predict unreliable
+                    underwater pose measurements.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         03 / SIMULATION
+         ========================= -->
+
+    <section>
+
+        <p class="case-label">03 / SIMULATION &amp; EVALUATION</p>
+
+        <h2>Simulation prototype</h2>
+
+        <div class="thesis-split">
+
+            <div>
+
+                <p>
+                    A controlled MuJoCo environment provides a
+                    platform for developing and evaluating the
+                    localization system before deployment
+                    in physical underwater experiments.
+                </p>
+
+                <div class="thesis-points">
+
+                    <p>&rarr; Image-based pose estimation</p>
+
+                    <p>&rarr; Multi-camera observations</p>
+
+                    <p>&rarr; Independent reference poses</p>
+
+                    <p>&rarr; Repeatable experimental conditions</p>
+
+                </div>
+
+            </div>
+
+            <figure>
+
+                <!-- Replace with your existing image path -->
+
+                <img
+                    loading="lazy"
+                    src="../assets/images/underwater/perception.png"
+                    alt="Simulated AprilTag detection and pose estimation"
+                >
+
+                <figcaption>
+                    <strong>Figure 2.</strong>
+                    Example of simulated visual detection
+                    and pose estimation.
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+
+        <!-- Experimental investigations -->
+
+        <div class="thesis-subsection">
+
+            <p class="case-label">
+                PERFORMANCE CHARACTERIZATION
+            </p>
+
+            <h3>Experimental investigations</h3>
+
+            <div class="experiment-grid">
+
+                <div class="experiment-card">
+
+                    <span class="experiment-number">01</span>
+
+                    <h4>Moving targets</h4>
+
+                    <p>
+                        Evaluating pose estimation over continuous
+                        target trajectories.
+                    </p>
+
+                </div>
+
+                <div class="experiment-card">
+
+                    <span class="experiment-number">02</span>
+
+                    <h4>Spatial accuracy</h4>
+
+                    <p>
+                        Investigating how localization error varies
+                        across the workspace.
+                    </p>
+
+                </div>
+
+                <div class="experiment-card">
+
+                    <span class="experiment-number">03</span>
+
+                    <h4>Camera dropout</h4>
+
+                    <p>
+                        Evaluating localization under partial
+                        or complete camera observation loss.
+                    </p>
+
+                </div>
+
+                <div class="experiment-card">
+
+                    <span class="experiment-number">04</span>
+
+                    <h4>Camera placement</h4>
+
+                    <p>
+                        Investigating sensitivity to the spatial
+                        configuration of the camera system.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         RESEARCH DISCLOSURE
+         ========================= -->
+
+    <div class="research-disclosure">
+
+        <p>
+            This thesis is ongoing. Detailed methodologies
+            and preliminary experimental results are
+            intentionally withheld. Physical underwater
+            validation and learned reliability estimation
+            remain research objectives.
+        </p>
+
+    </div>
+
+    <p>
+        <a href="../index.html#projects">← Return to projects</a>
+    </p>
+
+</main>
+
