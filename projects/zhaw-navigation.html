@@ -1,0 +1,1205 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>Autonomous Navigation | Camila Feijoo</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+
+        /* =========================
+           GENERAL PAGE STYLING
+           ========================= */
+
+        .case {
+            max-width: 1100px;
+            margin: auto;
+            padding: 32px 24px 70px;
+            color: inherit;
+        }
+
+        .case h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            line-height: 1.1;
+        }
+
+        .case h2 {
+            font-size: 2rem;
+            margin: 0 0 12px;
+        }
+
+        .case p {
+            max-width: 78ch;
+            line-height: 1.65;
+        }
+
+        .case section {
+            padding: 38px 0;
+            border-top: 1px solid #a8b3b5;
+        }
+
+
+        /* =========================
+           GRID LAYOUT
+           ========================= */
+
+        .case-hero,
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            align-items: start;
+        }
+
+        .case .case-hero {
+            align-items: center;
+            margin: 32px 0 48px;
+        }
+
+
+        /* =========================
+           IMAGES AND FIGURES
+           ========================= */
+
+        .case figure {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .case img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            background: white;
+        }
+
+        .case figcaption {
+            font-size: .88rem;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        .case .wide {
+            grid-column: 1 / -1;
+        }
+
+        .case .wide img {
+            max-height: 650px;
+            object-fit: contain;
+        }
+
+
+        /* =========================
+           ADDITIONAL STYLING
+           ========================= */
+
+        .case a:focus-visible {
+            outline: 2px solid currentColor;
+        }
+
+        .case .meta {
+            font-size: .85rem;
+            letter-spacing: .08em;
+        }
+
+
+        /* =========================
+           RESPONSIVE LAYOUT
+           ========================= */
+
+        @media (max-width: 680px) {
+
+            .case-hero,
+            .case-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+/* =========================
+   TECHNICAL SUBSECTIONS
+   ========================= */
+
+.case-subsection {
+    padding: 32px 0;
+    border-top: 1px solid #cbd3d0;
+}
+
+.case-subsection h3 {
+    color: #294D60;
+    font-size: 1.6rem;
+    line-height: 1.3;
+    margin: 0 0 16px;
+}
+
+.case .case-label {
+    color: #94603B;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    margin: 0 0 8px;
+}
+
+
+/* =========================
+   NAVIGATION FLOW
+   ========================= */
+
+.navigation-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 24px 0 32px;
+}
+
+.navigation-flow span:not(.flow-arrow) {
+    background: #E8EDEB;
+    color: #294D60;
+    border: 1px solid #C5D2CF;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.navigation-flow .flow-arrow {
+    color: #427F91;
+    font-size: 1.2rem;
+}
+
+
+/* =========================
+   ALTERNATING IMAGE LAYOUT
+   ========================= */
+
+.case-split {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.case-split.reverse {
+    grid-template-columns: 3fr 2fr;
+}
+
+.case-split figure {
+    max-width: 400px;
+    width: 100%;
+    margin: auto;
+}
+
+
+/* =========================
+   TECHNICAL EXPLANATIONS
+   ========================= */
+
+.case-points p {
+    border-left: 2px solid #B8C7CB;
+    padding-left: 14px;
+    margin: 16px 0;
+}
+
+.case-points strong {
+    color: #297582;
+    font-weight: 600;
+}
+
+
+/* =========================
+   EQUATION CARDS
+   ========================= */
+
+.equation-card {
+    background: #E8EDEB;
+    border: 1px solid #D5DFDB;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.equation {
+    font-family: Georgia, serif;
+    font-size: 1.7rem;
+    color: #294D60;
+    text-align: center;
+    font-style: italic;
+    padding: 12px 0;
+}
+
+.equation-card p {
+    font-size: 0.95rem;
+    margin: 8px 0;
+}
+
+.equation-card h4 {
+    color: #294D60;
+    margin: 0 0 8px;
+}
+
+.case-output {
+    color: #297582;
+    font-size: 0.9rem;
+}
+
+
+/* =========================
+   MOTION CONTROL DIAGRAM
+   ========================= */
+
+.controller-diagram {
+    margin-top: 24px !important;
+}
+
+.controller-diagram img {
+    width: 100%;
+    height: auto;
+}
+
+.control-summary {
+    margin-top: 8px;
+    align-items: stretch;
+}
+
+.control-summary .equation-card {
+    margin-bottom: 0;
+}
+
+
+/* =========================
+   RESPONSIVE LAYOUT
+   ========================= */
+
+@media (max-width: 680px) {
+
+    .case-split,
+    .case-split.reverse {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .navigation-flow {
+        gap: 8px;
+    }
+
+    .navigation-flow span:not(.flow-arrow) {
+        font-size: 0.8rem;
+        padding: 8px 12px;
+    }
+
+    .case-subsection h3 {
+        font-size: 1.4rem;
+    }
+
+}
+
+
+/* =========================
+   PROJECT HERO
+   ========================= */
+
+.case-hero .skill-tags {
+    margin-top: 1.5rem;
+}
+
+.case-hero h1 {
+    margin: 12px 0 24px;
+}
+
+
+/* =========================
+   PROJECT OBJECTIVE
+   ========================= */
+
+.project-objective {
+    background: #E8EDEB;
+    border: 1px solid #D5DFDB;
+    border-left: 4px solid #427F91;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0;
+}
+
+.project-objective p:last-child {
+    color: #294D60;
+    font-size: 1.15rem;
+    font-weight: 500;
+    max-width: none;
+    margin-bottom: 0;
+}
+
+
+/* =========================
+   PROJECT METADATA
+   ========================= */
+
+.project-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 32px 0 40px;
+}
+
+.project-facts > div {
+    border-left: 2px solid #B8C7CB;
+    padding-left: 16px;
+}
+
+.project-facts p:last-child {
+    color: #294D60;
+    font-weight: 500;
+    margin: 0;
+}
+
+
+/* =========================
+   COMPONENT CARDS
+   ========================= */
+
+.component-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.component-card {
+    background: #E8EDEB;
+    border: 1px solid #D5DFDB;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.case .component-label {
+    color: #297582;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    margin: 0 0 12px;
+}
+
+.case .component-card h3 {
+    color: #294D60;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    margin: 0 0 12px;
+}
+
+.component-card p:last-child {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+
+/* =========================
+   PROCESSING STAGES
+   ========================= */
+
+.processing-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.processing-card {
+    border: 1px solid #C5D2CF;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.step-number {
+    display: block;
+    color: #94603B;
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.processing-card h4 {
+    color: #294D60;
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 0 0 10px;
+}
+
+.processing-card p {
+    font-size: 0.88rem;
+    margin: 0;
+}
+
+
+/* =========================
+   SECTION SPACING
+   ========================= */
+
+.case .case-output {
+    margin-top: 24px;
+}
+
+.case .case-subsection:last-child {
+    padding-bottom: 0;
+}
+
+
+/* =========================
+   RESPONSIVE LAYOUT
+   ========================= */
+
+@media (max-width: 900px) {
+
+    .processing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 680px) {
+
+    .component-grid,
+    .project-facts {
+        grid-template-columns: 1fr;
+    }
+
+    .processing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .component-card,
+    .processing-card {
+        padding: 16px;
+    }
+
+    .project-objective {
+        padding: 20px;
+    }
+
+}
+
+
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <main class="case">
+
+        <a href="../index.html#projects">← All projects</a>
+
+
+        <!-- =========================
+             PROJECT HERO
+             ========================= -->
+
+<!-- =========================
+     PROJECT HERO
+     ========================= -->
+
+<div class="case-hero">
+
+    <div>
+
+        <p class="case-label">
+            ZHAW · SWITZERLAND · SUMMER 2026
+        </p>
+
+        <h1>
+            Autonomous Navigation for Dingo D-100
+        </h1>
+
+        <p>
+            Developed and physically tested a
+            <strong>ROS 2 navigation pipeline</strong>
+            for a Clearpath Dingo mobile manipulator,
+            integrating LiDAR perception, mapping,
+            localization, obstacle-aware planning
+            and motion control.
+        </p>
+
+        <div class="skill-tags">
+            <span>ROS 2 Jazzy</span>
+            <span>Python</span>
+            <span>SLAM</span>
+            <span>LiDAR</span>
+            <span>A*</span>
+            <span>Control</span>
+        </div>
+
+    </div>
+
+    <figure>
+
+        <a href="../assets/images/zhaw/robot.png">
+            <img
+                src="../assets/images/zhaw/robot.png"
+                alt="Clearpath mobile base with Ouster LiDAR and PiPER arm"
+            >
+        </a>
+
+        <figcaption>
+            <strong>Figure 1.</strong>
+            Physical robotic system used during the research internship.
+        </figcaption>
+
+    </figure>
+
+</div>
+
+
+            <!-- Project objective -->
+
+            <div class="project-objective">
+
+                <p class="case-label">PROJECT OBJECTIVE</p>
+
+                <p>
+                    Enable the Dingo D-100 to autonomously reach
+                    a selected target while avoiding obstacles
+                    in industrial environments.
+                </p>
+
+            </div>
+
+
+            <!-- Project metadata -->
+
+            <div class="project-facts">
+
+                <div>
+                    <p class="case-label">RESEARCH AREA</p>
+                    <p>Autonomous robotics</p>
+                </div>
+
+                <div>
+                    <p class="case-label">MY CONTRIBUTION</p>
+                    <p>Navigation pipeline</p>
+                </div>
+
+                <div>
+                    <p class="case-label">VALIDATION</p>
+                    <p>Physical experiments</p>
+                </div>
+
+            </div>
+
+
+
+        <!-- =========================
+             01 / PHYSICAL PLATFORM
+             ========================= -->
+
+<!-- =========================
+     01 / PHYSICAL PLATFORM
+     ========================= -->
+
+<section>
+
+    <p class="case-label">01 / SYSTEM HARDWARE</p>
+
+    <h2>Physical platform</h2>
+
+    <p>
+        The robotic platform combines mobile locomotion,
+        environmental sensing and robotic manipulation
+        for autonomous operation in industrial environments.
+    </p>
+
+
+    <!-- Hardware components -->
+
+    <div class="component-grid">
+
+        <div class="component-card">
+
+            <p class="component-label">MOBILE BASE</p>
+
+            <h3>Clearpath Dingo-O</h3>
+
+            <p>
+                Omnidirectional mobile platform used
+                for autonomous navigation.
+            </p>
+
+        </div>
+
+        <div class="component-card">
+
+            <p class="component-label">PERCEPTION</p>
+
+            <h3>Ouster OS1-32</h3>
+
+            <p>
+                3D LiDAR sensor used for environmental
+                sensing, localization and mapping.
+            </p>
+
+        </div>
+
+        <div class="component-card">
+
+            <p class="component-label">MANIPULATION</p>
+
+            <h3>AgileX PiPER</h3>
+
+            <p>
+                Six-degree-of-freedom robotic arm supporting
+                the wider mobile manipulation project.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Hardware overview image -->
+
+    <div class="case-grid">
+
+        <figure class="wide">
+
+            <a href="../assets/images/zhaw/hardware.png">
+                <img
+                    loading="lazy"
+                    src="../assets/images/zhaw/hardware.png"
+                    alt="Hardware overview: onboard computer, batteries, sensor and arm interfaces."
+                >
+            </a>
+
+            <figcaption>
+                <strong>Figure 2.</strong>
+                Hardware overview: onboard computer, batteries,
+                sensor and arm interfaces.
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+</section>
+
+
+
+        <!-- =========================
+             02 / PERCEPTION AND MAPPING
+             ========================= -->
+
+<!-- =========================
+     02 / PERCEPTION AND MAPPING
+     ========================= -->
+
+<section>
+
+    <p class="case-label">02 / ENVIRONMENTAL PERCEPTION</p>
+
+    <h2>Perception and mapping</h2>
+
+    <p>
+        Transforming raw 3D sensor measurements into a
+        structured representation of the environment
+        for autonomous navigation.
+    </p>
+
+
+    <!-- 2.1 LIDAR PROCESSING -->
+
+    <div class="case-subsection">
+
+        <p class="case-label">2.1 / POINT CLOUD PROCESSING</p>
+
+        <h3>LiDAR processing pipeline</h3>
+
+        <p>
+            The raw point cloud is processed to remove
+            irrelevant measurements and retain obstacles
+            useful for 2D navigation.
+        </p>
+
+
+        <!-- Processing stages -->
+
+        <div class="processing-grid">
+
+            <div class="processing-card">
+
+                <span class="step-number">01</span>
+
+                <h4>Height filtering</h4>
+
+                <p>
+                    Removes floor measurements and
+                    irrelevant high points.
+                </p>
+
+            </div>
+
+            <div class="processing-card">
+
+                <span class="step-number">02</span>
+
+                <h4>Distance filtering</h4>
+
+                <p>
+                    Removes robot self-points and
+                    distant measurements.
+                </p>
+
+            </div>
+
+            <div class="processing-card">
+
+                <span class="step-number">03</span>
+
+                <h4>Voxel downsampling</h4>
+
+                <p>
+                    Reduces point density and
+                    computational requirements.
+                </p>
+
+            </div>
+
+            <div class="processing-card">
+
+                <span class="step-number">04</span>
+
+                <h4>2D projection</h4>
+
+                <p>
+                    Creates a planar obstacle representation
+                    for mapping and navigation.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- LiDAR pipeline figure -->
+
+        <div class="case-grid">
+
+            <figure class="wide">
+
+                <a href="../assets/images/zhaw/lidar-pipeline.png">
+                    <img
+                        loading="lazy"
+                        src="../assets/images/zhaw/lidar-pipeline.png"
+                        alt="LiDAR processing pipeline from raw point cloud to 2D obstacle representation."
+                    >
+                </a>
+
+                <figcaption>
+                    <strong>Figure 3.</strong>
+                    LiDAR processing pipeline from raw point cloud
+                    to 2D obstacle representation.
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+        <p class="case-output">
+            <strong>OUTPUT &rarr;</strong>
+            Reduced 2D obstacle representation.
+        </p>
+
+    </div>
+
+
+    <!-- 2.2 LOCALIZATION AND MAPPING -->
+
+    <div class="case-subsection">
+
+        <p class="case-label">
+            2.2 / LOCALIZATION AND MAPPING
+        </p>
+
+        <h3>SLAM-based environment mapping</h3>
+
+        <p>
+            The robot uses LiDAR and odometry measurements
+            through <strong>Simultaneous Localization and
+            Mapping (SLAM)</strong> to estimate its position
+            while constructing a 2D occupancy map of
+            the environment.
+        </p>
+
+
+        <!-- SLAM stages -->
+
+        <div class="component-grid">
+
+            <div class="component-card">
+
+                <p class="component-label">01 / SENSE</p>
+
+                <h3>Acquire</h3>
+
+                <p>
+                    Collect LiDAR measurements of
+                    the surrounding environment.
+                </p>
+
+            </div>
+
+            <div class="component-card">
+
+                <p class="component-label">02 / LOCALIZE</p>
+
+                <h3>Estimate</h3>
+
+                <p>
+                    Estimate the robot's pose using
+                    sensor and odometry information.
+                </p>
+
+            </div>
+
+            <div class="component-card">
+
+                <p class="component-label">03 / MAP</p>
+
+                <h3>Construct</h3>
+
+                <p>
+                    Accumulate environmental measurements
+                    into a 2D occupancy grid.
+                </p>
+
+            </div>
+
+        </div>
+
+        <p class="case-output">
+            <strong>OUTPUT &rarr;</strong>
+            Robot pose and 2D occupancy map.
+        </p>
+
+    </div>
+
+</section>
+
+
+        <!-- =========================
+             03 / PLANNING AND MOTION CONTROL
+             ========================= -->
+
+<!-- =========================
+     03 / PLANNING AND MOTION CONTROL
+     ========================= -->
+
+        <section>
+
+            <h2>3. Planning and motion control</h2>
+
+            <p>
+                The navigation system transforms environmental measurements
+                into obstacle-aware paths and executable robot velocity commands.
+            </p>
+
+            <!-- Navigation pipeline -->
+
+            <div class="navigation-flow">
+                <span>Costmap</span>
+                <span class="flow-arrow">&rarr;</span>
+                <span>A* Planning</span>
+                <span class="flow-arrow">&rarr;</span>
+                <span>Motion Control</span>
+                <span class="flow-arrow">&rarr;</span>
+                <span>Robot Motion</span>
+            </div>
+
+
+            <!-- 3.1 COSTMAP GENERATION -->
+
+            <div class="case-subsection">
+
+                <div class="case-split">
+
+                    <figure>
+                        <a href="../assets/images/zhaw/costmap.png">
+                            <img
+                                loading="lazy"
+                                src="../assets/images/zhaw/costmap.png"
+                                alt="Live inflated costmap."
+                            >
+                        </a>
+
+                        <figcaption>
+                            <strong>Figure 4.</strong> Live inflated costmap.
+                        </figcaption>
+                    </figure>
+
+                    <div>
+
+                        <p class="case-label">
+                            3.1 / ENVIRONMENT REPRESENTATION
+                        </p>
+
+                        <h3>Costmap generation</h3>
+
+                        <p>
+                            The navigation costmap combines four sources
+                            of information:
+                        </p>
+
+                        <div class="case-points">
+
+                            <p>
+                                <strong>Static occupancy map</strong><br>
+                                Preserves known environmental structure.
+                            </p>
+
+                            <p>
+                                <strong>Live LiDAR obstacles</strong><br>
+                                Adds newly detected objects during navigation.
+                            </p>
+
+                            <p>
+                                <strong>Obstacle inflation</strong><br>
+                                Adds clearance based on robot size and
+                                safety margin.
+                            </p>
+
+                            <p>
+                                <strong>Robot-footprint clearing</strong><br>
+                                Prevents the robot from blocking its own
+                                current position.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- 3.2 PATH PLANNING -->
+
+            <div class="case-subsection">
+
+                <div class="case-split reverse">
+
+                    <div>
+
+                        <p class="case-label">
+                            3.2 / GLOBAL PLANNING
+                        </p>
+
+                        <h3>A* path planning</h3>
+
+                        <p>
+                            A* searches the inflated costmap to generate
+                            a collision-free path from the robot's
+                            current pose to the selected goal.
+                        </p>
+
+                        <div class="equation-card">
+
+                            <div class="equation">
+                                f(n) = g(n) + h(n)
+                            </div>
+
+                            <p>
+                                <strong>g(n)</strong> — Accumulated path cost
+                            </p>
+
+                            <p>
+                                <strong>h(n)</strong> — Estimated remaining cost
+                            </p>
+
+                        </div>
+
+                        <p class="case-output">
+                            <strong>OUTPUT &rarr;</strong>
+                            Obstacle-aware geometric path.
+                        </p>
+
+                    </div>
+
+                    <figure>
+
+                        <a href="../assets/images/zhaw/astar.png">
+                            <img
+                                loading="lazy"
+                                src="../assets/images/zhaw/astar.png"
+                                alt="Example A* route around obstacles."
+                            >
+                        </a>
+
+                        <figcaption>
+                            <strong>Figure 5.</strong>
+                            Example A* route around obstacles.
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+            </div>
+
+
+            <!-- 3.3 MOTION CONTROL -->
+
+            <div class="case-subsection">
+
+                <p class="case-label">
+                    3.3 / CLOSED-LOOP EXECUTION
+                </p>
+
+                <h3>Motion control</h3>
+
+                <p>
+                    The motion controller converts the geometric path
+                    into linear and angular velocity commands. A look-ahead
+                    target is selected along the planned path, and the
+                    robot's heading error is used to determine the
+                    required motion commands.
+                </p>
+
+                <figure class="controller-diagram">
+
+                    <a href="../assets/images/zhaw/motion-control.png">
+                        <img
+                            loading="lazy"
+                            src="../assets/images/zhaw/motion-control.png"
+                            alt="Path planning and feedback motion control workflow."
+                        >
+                    </a>
+
+                    <figcaption>
+                        <strong>Figure 6.</strong>
+                        Path planning and feedback motion control workflow.
+                    </figcaption>
+
+                </figure>
+
+                <div class="case-grid control-summary">
+
+                    <div class="equation-card">
+
+                        <h4>Angular velocity</h4>
+
+                        <div class="equation">
+                            &omega;<sub>z</sub> =
+                            K<sub>&theta;</sub>e<sub>&theta;</sub>
+                        </div>
+
+                        <p>
+                            Proportional heading feedback directs the
+                            robot towards the look-ahead target.
+                        </p>
+
+                    </div>
+
+                    <div class="equation-card">
+
+                        <h4>Linear velocity</h4>
+
+                        <div class="equation">
+                            v<sub>x</sub>
+                        </div>
+
+                        <p>
+                            Forward velocity is reduced for large
+                            heading errors, allowing the robot to
+                            correct its orientation before accelerating.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             04 / PHYSICAL VALIDATION
+             ========================= -->
+
+        <section>
+
+            <h2>Physical validation</h2>
+
+            <p>
+                Physical trials demonstrated successful navigation, 
+                while unsuccessful trials motivated further tuning, 
+                sensor placement improvements and failure-aware recovery. 
+                A quantitative success rate was not reported in the presentation.
+            </p>
+
+            <div class="case-grid">
+
+                <!-- Successful Trial -->
+
+                <figure>
+
+                    <a href="../assets/images/zhaw/successful-trial.png">
+                        <img 
+                            loading="lazy"
+                            src="../assets/images/zhaw/successful-trial.png"
+                            alt="Successful physical trial with navigation visualizations."
+                        >
+                    </a>
+
+                    <figcaption>
+                        Successful physical trial with navigation visualizations.
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- Unsuccessful Trial -->
+
+                <figure>
+
+                    <a href="../assets/images/zhaw/failure-trial.png">
+                        <img 
+                            loading="lazy"
+                            src="../assets/images/zhaw/failure-trial.png"
+                            alt="Example unsuccessful trial documented during testing."
+                        >
+                    </a>
+
+                    <figcaption>
+                        Example unsuccessful trial documented during testing.
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             RETURN TO PROJECTS
+             ========================= -->
+
+        <p>
+            <a href="../index.html#projects">← Return to projects</a>
+        </p>
+
+    </main>
+
+</body>
+
+</html>
